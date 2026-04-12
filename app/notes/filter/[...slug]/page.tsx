@@ -1,5 +1,6 @@
 import NotesClient from "./Notes.client";
 import { fetchNotes } from "@/lib/api";
+import type { Metadata } from 'next';
 import {
   HydrationBoundary,
   QueryClient,
@@ -33,6 +34,32 @@ async function NotesFilters({
       <NotesClient tag={category} />
     </HydrationBoundary>
   );
+}
+
+export async function generateMetadata({ params }: NotesFiltersProps): Promise<Metadata> {
+  const { slug } = await params;
+  const filter = slug?.join(' / ') || 'All';
+
+  const title = `${filter} notes | NoteHub`;
+  const description = `Browse notes filtered by: ${filter}.`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: `https://your-vercel-app.vercel.app/notes/filter/${slug.join('/')}`,
+      images: [
+        {
+          url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+  };
 }
 
 export default NotesFilters;

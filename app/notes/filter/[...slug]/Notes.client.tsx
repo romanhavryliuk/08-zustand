@@ -1,14 +1,13 @@
 'use client';
+import Link from "next/link";
 import { useState } from "react";
-import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
 import { fetchNotes } from "@/lib/api";
 
 import SearchBox from "@/components/SearchBox/SearchBox";
 import NoteList from "@/components/NoteList/NoteList";
 import Pagination from "@/components/Pagination/Pagination";
-import Modal from "@/components/Modal/Modal";
-import NoteForm from "@/components/NoteForm/NoteForm";
 
 import css from "./NotesPage.module.css";
 
@@ -20,12 +19,11 @@ interface NotesClientProps {
 export default function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState<number>(1);
   const [search, setSearch] = useState<string>("");
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const { data, isLoading } = useQuery({
     queryKey: ["notes", page, search, tag],
     queryFn: () => fetchNotes({ page, perPage: 12, search: search, tag}),
-    placeholderData: keepPreviousData,
+    keepPreviousData: true,
   });
 
   const debouncedSetSearch = useDebouncedCallback((value: string) => {
@@ -46,23 +44,17 @@ export default function NotesClient({ tag }: NotesClientProps) {
           />
         )}
 
-        <button className={css.button} onClick={() => setIsModalOpen(true)}>
-          Create note +
-        </button>
+        <Link href="/notes/action/create">
+          <button className={css.button} type="button">
+            Create note +
+          </button>
+        </Link>
       </header>
 
-        {isLoading && <p>Loading notes...</p>}
+      {isLoading && <p>Loading notes...</p>}
 
-        {!isLoading && data?.notes && data.notes.length > 0 && (
-          <NoteList
-            notes={data.notes}
-          />
-        )}
-
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm onCancel={() => setIsModalOpen(false)} onSuccess={() => setIsModalOpen(false)} />
-        </Modal>
+      {!isLoading && data?.notes && data.notes.length > 0 && (
+        <NoteList notes={data.notes} />
       )}
     </div>
   );
