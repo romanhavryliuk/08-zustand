@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const note: Note = await fetchNoteById(id);
 
-    const title = `${note.title} | NoteHub`;
+    const title = `${note.title} - NoteHub`;
     const description = note.content.slice(0, 150);
 
     return {
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         title,
         description,
-        url: `https://your-vercel-app.vercel.app/notes/${id}`,
+        url: `https://08-zustand-gold-chi.vercel.app/notes/${id}`,
         images: [
           {
             url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
@@ -41,12 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   } catch {
     return {
-      title: 'Note not found | NoteHub',
+      title: 'Note not found - NoteHub',
       description: 'This note does not exist or is unavailable.',
       openGraph: {
-        title: 'Note not found | NoteHub',
+        title: 'Note not found - NoteHub',
         description: 'This note does not exist or is unavailable.',
-        url: `https://your-vercel-app.vercel.app/notes/${id}`,
+        url: `https://08-zustand-gold-chi.vercel.app/notes/${id}`,
         images: [
           {
             url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',

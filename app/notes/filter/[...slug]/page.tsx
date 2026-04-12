@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: NotesFiltersProps): Promise<M
     openGraph: {
       title,
       description,
-      url: `https://your-vercel-app.vercel.app/notes/filter/${slug.join('/')}`,
+      url: `https://08-zustand-gold-chi.vercel.app/notes/filter/${slug.join('/')}`,
       images: [
         {
           url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
