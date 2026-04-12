@@ -1,7 +1,8 @@
 'use client';
+
 import Link from "next/link";
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
 import { fetchNotes } from "@/lib/api";
 
@@ -15,15 +16,14 @@ interface NotesClientProps {
   tag?: string;
 }
 
-
 export default function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState<number>(1);
   const [search, setSearch] = useState<string>("");
 
   const { data, isLoading } = useQuery({
     queryKey: ["notes", page, search, tag],
-    queryFn: () => fetchNotes({ page, perPage: 12, search: search, tag}),
-    keepPreviousData: true,
+    queryFn: () => fetchNotes({ page, perPage: 12, search, tag }),
+    placeholderData: keepPreviousData,
   });
 
   const debouncedSetSearch = useDebouncedCallback((value: string) => {
